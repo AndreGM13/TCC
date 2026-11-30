@@ -13,8 +13,13 @@ int main(){
     double aux, c0 = 0, c1 = 0, total, largura, min, max, li;
     int valor, j0=0, j1=0;
 
-    arquivo = fopen("tempo0", "r");
-    arquivo2 = fopen("tempo1", "r");
+    arquivo = fopen("tempo_0.txt", "r");
+    if(arquivo == NULL)
+        printf("Erro ao abrir o arquivo tempo_0.txt");
+    
+    arquivo2 = fopen("tempo_1.txt", "r");
+    if(arquivo2 == NULL)
+        printf("Erro ao abrir o arquivo tempo_1.txt");
 
     while (fscanf(arquivo, "%d", &valor) == 1) {
         tempo0.push_back(valor);
@@ -39,9 +44,9 @@ int main(){
     max = max*10;           min = min*10;
 
     total = tempo0.size();
-    aux = (max - min)/10;
+    largura = (max - min)/10.0;
     li = min;
-    largura  = aux;
+    aux = min + largura;
 
     for (int i = 0; i < 10; i++) {
         intervalos.push_back(aux);
@@ -67,6 +72,35 @@ int main(){
         li = aux;
         aux += largura;
     }
+
+    FILE *arquivo3 = fopen("intervalos.txt", "w");
+    if (arquivo3 == NULL) {
+        printf("Erro ao criar o arquivo intervalos.txt!\n");
+        return 1;
+    }
+    for (int t : intervalos) {
+        fprintf(arquivo3, "%d\n", t);
+    }
+    fclose(arquivo3);
+ 
+    FILE *arquivo4 = fopen("prob0.txt", "w");
+    if (arquivo4 == NULL) {
+        printf("Erro ao criar o arquivo prob0.txt!\n");
+        return 1;
+    }
+    for (double t : prob0) {
+        fprintf(arquivo4, "%lf\n", t);
+    }
+    fclose(arquivo4);
     
+    FILE *arquivo5 = fopen("prob1.txt", "w");
+    if (arquivo5 == NULL) {
+        printf("Erro ao criar o arquivo prob1.txt!\n");
+        return 1;
+    }
+    for (double t : prob1) {
+        fprintf(arquivo5, "%lf\n", t);
+    }
+    fclose(arquivo5);
 
 }
