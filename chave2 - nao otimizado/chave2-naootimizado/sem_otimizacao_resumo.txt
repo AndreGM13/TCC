@@ -1,0 +1,11 @@
+Cenario: sem_otimizacao
+Total de observacoes: 768
+Repeticoes completas: 12
+Tamanho da chave d (bits): 64
+Custo minimo total (-ln): 1657.328470
+Acertos individuais totais: 515/768
+Taxa media individual (%): 67.0573
+Acertos consenso: 49/64
+Taxa consenso (%): 76.5625
+Bits reais (LSB->MSB)   : 1000001100010100110011011001011111011011100001111100011000001001
+Bits consenso (LSB->MSB): 1001001100111101110011011011111111111011111101111110111101001101
